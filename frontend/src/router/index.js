@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
+import StartupWorkspace from '../views/StartupWorkspace.vue'
 import Process from '../views/MainView.vue'
 import SimulationView from '../views/SimulationView.vue'
 import SimulationRunView from '../views/SimulationRunView.vue'
@@ -11,6 +12,12 @@ const routes = [
     path: '/',
     name: 'Home',
     component: Home
+  },
+  {
+    path: '/workspace/:startupId',
+    name: 'StartupWorkspace',
+    component: StartupWorkspace,
+    props: true
   },
   {
     path: '/process/:projectId',

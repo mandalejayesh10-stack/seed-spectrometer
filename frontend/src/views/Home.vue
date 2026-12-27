@@ -1,953 +1,848 @@
 <template>
   <div class="home-container">
-    <!-- 顶部导航栏 -->
     <nav class="navbar">
-      <div class="nav-brand">MIROFISH</div>
+      <div class="nav-brand">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="12" fill="#0D0D0F" />
+          <polygon points="32,12 52,48 12,48" stroke="#FFFFFF" stroke-width="3" fill="none" />
+          <line x1="6" y1="34" x2="25" y2="34" stroke="#FF6B2C" stroke-width="3" />
+          <line x1="39" y1="30" x2="58" y2="24" stroke="#FF6B2C" stroke-width="2.5" />
+          <line x1="41" y1="35" x2="58" y2="35" stroke="#FFB800" stroke-width="2.5" />
+          <line x1="43" y1="40" x2="58" y2="46" stroke="#10B981" stroke-width="2.5" />
+          <circle cx="32" cy="34" r="4" fill="#FF6B2C" />
+        </svg>
+        <span>SEED SPECTROMETER</span>
+      </div>
       <div class="nav-links">
-        <LanguageSwitcher />
-        <a href="https://github.com/666ghj/MiroFish" target="_blank" class="github-link">
-          {{ $t('nav.visitGithub') }} <span class="arrow">↗</span>
-        </a>
+        <a href="#studio" class="nav-link">New Analysis</a>
+        <a href="#workspaces" class="nav-link">Workspaces ({{ workspaces.length }})</a>
       </div>
     </nav>
 
     <div class="main-content">
-      <!-- 上半部分：Hero 区域 -->
+      <!-- Hero Section -->
       <section class="hero-section">
         <div class="hero-left">
           <div class="tag-row">
-            <span class="orange-tag">{{ $t('home.tagline') }}</span>
-            <span class="version-text">{{ $t('home.version') }}</span>
+            <span class="orange-tag">AI Startup Evaluation & Swarm Simulation Ecosystem</span>
+            <span class="version-text">/ v1.0</span>
           </div>
-          
+
           <h1 class="main-title">
-            {{ $t('home.heroTitle1') }}<br>
-            <span class="gradient-text">{{ $t('home.heroTitle2') }}</span>
+            Analyze Your Seed,<br />
+            <span class="gradient-text">Simulate the Future</span>
           </h1>
-          
+
           <div class="hero-desc">
             <p>
-              <i18n-t keypath="home.heroDesc" tag="span">
-                <template #brand><span class="highlight-bold">{{ $t('home.heroDescBrand') }}</span></template>
-                <template #agentScale><span class="highlight-orange">{{ $t('home.heroDescAgentScale') }}</span></template>
-                <template #optimalSolution><span class="highlight-code">{{ $t('home.heroDescOptimalSolution') }}</span></template>
-              </i18n-t>
+              From a pitch deck, website, prototype, or prompt,
+              <span class="highlight-bold">Seed Spectrometer</span> extracts startup reality seeds
+              to auto-generate a parallel market world with
+              <span class="highlight-orange">specialized AI Agents</span>. Inject strategic variables
+              from a god's-eye view to find the
+              <span class="highlight-code">"winning trajectory"</span> before going to market.
             </p>
             <p class="slogan-text">
-              {{ $t('home.slogan') }}<span class="blinking-cursor">_</span>
+              Let Agents rehearse the future, let decisions prevail<span class="blinking-cursor">_</span>
             </p>
           </div>
-           
-          <div class="decoration-square"></div>
         </div>
-        
+
         <div class="hero-right">
-          <!-- Logo 区域 -->
-          <div class="logo-container">
-            <img src="../assets/logo/MiroFish_logo_left.jpeg" alt="MiroFish Logo" class="hero-logo" />
+          <div class="prism-card">
+            <div class="prism-header">SPECTRUM MODULES</div>
+            <div class="module-grid">
+              <div class="module-pill">01 Startup Analyzer</div>
+              <div class="module-pill">02 AI Pitch Coach</div>
+              <div class="module-pill">03 Investor Matching</div>
+              <div class="module-pill">04 Investor Outreach</div>
+              <div class="module-pill">05 Investor Intelligence</div>
+              <div class="module-pill">06 Multi-Agent Sim</div>
+              <div class="module-pill">07 Future Scenarios</div>
+              <div class="module-pill">08 Unified Workspace</div>
+            </div>
+            <a href="#studio" class="hero-cta">Initialize Startup Workspace ↓</a>
           </div>
-          
-          <button class="scroll-down-btn" @click="scrollToBottom">
-            ↓
-          </button>
         </div>
       </section>
 
-      <!-- 下半部分：双栏布局 -->
-      <section class="dashboard-section">
-        <!-- 左栏：状态与步骤 -->
-        <div class="left-panel">
-          <div class="panel-header">
-            <span class="status-dot">■</span> {{ $t('home.systemStatus') }}
-          </div>
-          
-          <h2 class="section-title">{{ $t('home.systemReady') }}</h2>
-          <p class="section-desc">
-            {{ $t('home.systemReadyDesc') }}
-          </p>
-          
-          <!-- 数据指标卡片 -->
-          <div class="metrics-row">
-            <div class="metric-card">
-              <div class="metric-value">{{ $t('home.metricLowCost') }}</div>
-              <div class="metric-label">{{ $t('home.metricLowCostDesc') }}</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-value">{{ $t('home.metricHighAvail') }}</div>
-              <div class="metric-label">{{ $t('home.metricHighAvailDesc') }}</div>
-            </div>
-          </div>
-
-          <!-- 项目模拟步骤介绍 (新增区域) -->
-          <div class="steps-container">
-            <div class="steps-header">
-               <span class="diamond-icon">◇</span> {{ $t('home.workflowSequence') }}
-            </div>
-            <div class="workflow-list">
-              <div class="workflow-item">
-                <span class="step-num">01</span>
-                <div class="step-info">
-                  <div class="step-title">{{ $t('home.step01Title') }}</div>
-                  <div class="step-desc">{{ $t('home.step01Desc') }}</div>
-                </div>
-              </div>
-              <div class="workflow-item">
-                <span class="step-num">02</span>
-                <div class="step-info">
-                  <div class="step-title">{{ $t('home.step02Title') }}</div>
-                  <div class="step-desc">{{ $t('home.step02Desc') }}</div>
-                </div>
-              </div>
-              <div class="workflow-item">
-                <span class="step-num">03</span>
-                <div class="step-info">
-                  <div class="step-title">{{ $t('home.step03Title') }}</div>
-                  <div class="step-desc">{{ $t('home.step03Desc') }}</div>
-                </div>
-              </div>
-              <div class="workflow-item">
-                <span class="step-num">04</span>
-                <div class="step-info">
-                  <div class="step-title">{{ $t('home.step04Title') }}</div>
-                  <div class="step-desc">{{ $t('home.step04Desc') }}</div>
-                </div>
-              </div>
-              <div class="workflow-item">
-                <span class="step-num">05</span>
-                <div class="step-info">
-                  <div class="step-title">{{ $t('home.step05Title') }}</div>
-                  <div class="step-desc">{{ $t('home.step05Desc') }}</div>
-                </div>
-              </div>
-            </div>
+      <!-- Multi-Input Startup Studio -->
+      <section id="studio" class="studio-section">
+        <div class="studio-header">
+          <div>
+            <div class="panel-header"><span class="status-dot">■</span> UNIFIED INGESTION STUDIO</div>
+            <h2 class="section-title">Submit Any Combination of Startup Inputs</h2>
+            <p class="section-desc">
+              Provide any single input independently or combine all four—website link, prototype link,
+              pitch deck/business plan documents, and custom prompt.
+            </p>
           </div>
         </div>
 
-        <!-- 右栏：交互控制台 -->
-        <div class="right-panel">
-          <div class="console-box">
-            <!-- 上传区域 -->
-            <div class="console-section">
-              <div class="console-header">
-                <span class="console-label">{{ $t('home.realitySeed') }}</span>
-                <span class="console-meta">{{ $t('home.supportedFormats') }}</span>
-              </div>
-              
-              <div 
-                class="upload-zone"
-                :class="{ 'drag-over': isDragOver, 'has-files': files.length > 0 }"
-                @dragover.prevent="handleDragOver"
-                @dragleave.prevent="handleDragLeave"
+        <div class="studio-card">
+          <div class="meta-row">
+            <div class="field-group">
+              <label>Startup Name (Optional)</label>
+              <input v-model="form.name" type="text" placeholder="e.g., Acme AI (auto-detected if blank)" />
+            </div>
+            <div class="field-group">
+              <label>Stage (Optional)</label>
+              <select v-model="form.stage">
+                <option value="">Auto-detect</option>
+                <option value="Idea">Idea</option>
+                <option value="Pre-Seed">Pre-Seed</option>
+                <option value="Seed">Seed</option>
+                <option value="Series A">Series A</option>
+                <option value="Growth">Growth</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Industry (Optional)</label>
+              <input v-model="form.industry" type="text" placeholder="e.g., FinTech, DevTools, Climate" />
+            </div>
+            <div class="field-group">
+              <label>Location (Optional)</label>
+              <input v-model="form.location" type="text" placeholder="e.g., San Francisco, London, Bengaluru" />
+            </div>
+          </div>
+
+          <div class="inputs-grid">
+            <!-- Input 1: Startup Website Link -->
+            <div class="input-box">
+              <div class="input-label">01 / STARTUP WEBSITE LINK</div>
+              <input
+                v-model="form.website_url"
+                type="url"
+                class="mono-input"
+                placeholder="https://yourstartup.com"
+              />
+              <span class="input-hint">Extracts landing page positioning, messaging, pricing signals & product claims.</span>
+            </div>
+
+            <!-- Input 2: Prototype Link -->
+            <div class="input-box">
+              <div class="input-label">02 / PROTOTYPE LINK</div>
+              <input
+                v-model="form.prototype_url"
+                type="url"
+                class="mono-input"
+                placeholder="https://figma.com/proto/... or https://demo.vercel.app"
+              />
+              <span class="input-hint">Supports Figma, Vercel, Framer, Webflow, Streamlit, GitHub demos & live web apps.</span>
+            </div>
+
+            <!-- Input 3: Upload Reports -->
+            <div class="input-box">
+              <div class="input-label">03 / UPLOAD REPORTS & PITCH DECKS</div>
+              <div
+                class="dropzone"
+                :class="{ dragging: isDragging }"
+                @dragover.prevent="isDragging = true"
+                @dragleave.prevent="isDragging = false"
                 @drop.prevent="handleDrop"
-                @click="triggerFileInput"
+                @click="$refs.fileInput.click()"
               >
                 <input
                   ref="fileInput"
                   type="file"
                   multiple
-                  accept=".pdf,.md,.txt"
-                  @change="handleFileSelect"
+                  accept=".pdf,.docx,.pptx,.md,.markdown,.txt,.csv"
                   style="display: none"
-                  :disabled="loading"
+                  @change="handleFileSelect"
                 />
-                
-                <div v-if="files.length === 0" class="upload-placeholder">
-                  <div class="upload-icon">↑</div>
-                  <div class="upload-title">{{ $t('home.dragToUpload') }}</div>
-                  <div class="upload-hint">{{ $t('home.orBrowse') }}</div>
+                <div class="dropzone-text">
+                  <strong>Drag & drop files</strong> or click to browse
                 </div>
-                
-                <div v-else class="file-list">
-                  <div v-for="(file, index) in files" :key="index" class="file-item">
-                    <span class="file-icon">📄</span>
-                    <span class="file-name">{{ file.name }}</span>
-                    <button @click.stop="removeFile(index)" class="remove-btn">×</button>
-                  </div>
+                <div class="dropzone-sub">PDF, DOCX, PPTX, MD, TXT, CSV (up to 50MB)</div>
+              </div>
+
+              <div v-if="selectedFiles.length" class="file-list">
+                <div v-for="(file, idx) in selectedFiles" :key="idx" class="file-chip">
+                  <span>{{ file.name }} ({{ formatSize(file.size) }})</span>
+                  <button type="button" class="remove-file" @click="removeFile(idx)">×</button>
                 </div>
               </div>
             </div>
 
-            <!-- 分割线 -->
-            <div class="console-divider">
-              <span>{{ $t('home.inputParams') }}</span>
+            <!-- Input 4: Custom Prompt -->
+            <div class="input-box">
+              <div class="input-label">04 / CUSTOM PROMPT & SPECIFIC QUESTIONS</div>
+              <textarea
+                v-model="form.custom_prompt"
+                rows="4"
+                class="mono-textarea"
+                placeholder="Describe your startup, target market, traction, or ask specific questions for the AI agents (e.g., 'Stress-test our $49/mo B2B pricing and find Seed investors in Europe')."
+              ></textarea>
+            </div>
+          </div>
+
+          <div v-if="errorMsg" class="error-banner">{{ errorMsg }}</div>
+
+          <div class="studio-footer">
+            <div class="input-summary">
+              Active inputs:
+              <span :class="{ active: !!form.website_url.trim() }">Website</span> ·
+              <span :class="{ active: !!form.prototype_url.trim() }">Prototype</span> ·
+              <span :class="{ active: selectedFiles.length > 0 }">Documents ({{ selectedFiles.length }})</span> ·
+              <span :class="{ active: !!form.custom_prompt.trim() }">Prompt</span>
             </div>
 
-            <!-- 输入区域 -->
-            <div class="console-section">
-              <div class="console-header">
-                <span class="console-label">{{ $t('home.simulationPrompt') }}</span>
-              </div>
-              <div class="input-wrapper">
-                <textarea
-                  v-model="formData.simulationRequirement"
-                  class="code-input"
-                  :placeholder="$t('home.promptPlaceholder')"
-                  rows="6"
-                  :disabled="loading"
-                ></textarea>
-                <div class="model-badge">{{ $t('home.engineBadge') }}</div>
-              </div>
-            </div>
-
-            <!-- 启动按钮 -->
-            <div class="console-section btn-section">
-              <button 
-                class="start-engine-btn"
-                @click="startSimulation"
-                :disabled="!canSubmit || loading"
-              >
-                <span v-if="!loading">{{ $t('home.startEngine') }}</span>
-                <span v-else>{{ $t('home.initializing') }}</span>
-                <span class="btn-arrow">→</span>
-              </button>
-            </div>
+            <button
+              class="launch-btn"
+              :disabled="submitting || !hasAnyInput"
+              @click="createWorkspace"
+            >
+              {{ submitting ? 'Ingesting & Building Workspace...' : 'Create Startup Workspace →' }}
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- 历史项目数据库 -->
-      <HistoryDatabase />
+      <!-- Existing Startup Workspaces -->
+      <section id="workspaces" class="workspaces-section">
+        <div class="workspaces-header">
+          <div>
+            <div class="panel-header"><span class="status-dot">■</span> UNIFIED STARTUP WORKSPACES</div>
+            <h2 class="section-title">Saved Startup Ecosystems</h2>
+          </div>
+          <button class="refresh-btn" @click="loadWorkspaces">Refresh</button>
+        </div>
+
+        <div v-if="loadingWorkspaces" class="empty-state">Loading workspaces...</div>
+        <div v-else-if="workspaces.length === 0" class="empty-state">
+          No startup workspaces yet. Submit any input above to create your first workspace.
+        </div>
+
+        <div v-else class="workspace-grid">
+          <div
+            v-for="ws in workspaces"
+            :key="ws.id"
+            class="workspace-card"
+            @click="openWorkspace(ws.id)"
+          >
+            <div class="ws-top">
+              <div>
+                <div class="ws-name">{{ ws.name }}</div>
+                <div class="ws-meta">
+                  {{ ws.industry || 'General' }} · {{ ws.stage || 'Early Stage' }}
+                  <span v-if="ws.location"> · {{ ws.location }}</span>
+                </div>
+              </div>
+              <button
+                class="delete-ws-btn"
+                title="Delete workspace"
+                @click.stop="deleteWorkspace(ws.id)"
+              >
+                ×
+              </button>
+            </div>
+            <p class="ws-tagline">{{ ws.tagline || ws.custom_prompt || 'Startup evaluation workspace' }}</p>
+            <div class="ws-counts">
+              <span>Docs: {{ ws.counts?.documents || 0 }}</span>
+              <span>Analyses: {{ ws.counts?.analyses || 0 }}</span>
+              <span>Sims: {{ ws.counts?.simulations || 0 }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import HistoryDatabase from '../components/HistoryDatabase.vue'
-import LanguageSwitcher from '../components/LanguageSwitcher.vue'
+import { startupApi } from '../api/startup'
 
 const router = useRouter()
+const workspaces = ref([])
+const loadingWorkspaces = ref(false)
+const submitting = ref(false)
+const errorMsg = ref('')
+const isDragging = ref(false)
+const selectedFiles = ref([])
 
-// 表单数据
-const formData = ref({
-  simulationRequirement: ''
+const form = reactive({
+  name: '',
+  stage: '',
+  industry: '',
+  location: '',
+  website_url: '',
+  prototype_url: '',
+  custom_prompt: ''
 })
 
-// 文件列表
-const files = ref([])
-
-// 状态
-const loading = ref(false)
-const error = ref('')
-const isDragOver = ref(false)
-
-// 文件输入引用
-const fileInput = ref(null)
-
-// 计算属性:是否可以提交
-const canSubmit = computed(() => {
-  return formData.value.simulationRequirement.trim() !== '' && files.value.length > 0
+const hasAnyInput = computed(() => {
+  return Boolean(
+    form.website_url.trim() ||
+    form.prototype_url.trim() ||
+    selectedFiles.value.length > 0 ||
+    form.custom_prompt.trim()
+  )
 })
 
-// 触发文件选择
-const triggerFileInput = () => {
-  if (!loading.value) {
-    fileInput.value?.click()
+function formatSize(bytes) {
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+
+function handleFileSelect(event) {
+  const files = Array.from(event.target.files || [])
+  selectedFiles.value.push(...files)
+  event.target.value = ''
+}
+
+function handleDrop(event) {
+  isDragging.value = false
+  const files = Array.from(event.dataTransfer?.files || [])
+  selectedFiles.value.push(...files)
+}
+
+function removeFile(idx) {
+  selectedFiles.value.splice(idx, 1)
+}
+
+async function loadWorkspaces() {
+  loadingWorkspaces.value = true
+  try {
+    const res = await startupApi.listWorkspaces()
+    workspaces.value = res.data || []
+  } catch (err) {
+    console.error('Failed to load workspaces', err)
+  } finally {
+    loadingWorkspaces.value = false
   }
 }
 
-// 处理文件选择
-const handleFileSelect = (event) => {
-  const selectedFiles = Array.from(event.target.files)
-  addFiles(selectedFiles)
-}
-
-// 处理拖拽相关
-const handleDragOver = (e) => {
-  if (!loading.value) {
-    isDragOver.value = true
+async function createWorkspace() {
+  if (!hasAnyInput.value || submitting.value) return
+  submitting.value = true
+  errorMsg.value = ''
+  try {
+    const fd = new FormData()
+    fd.append('name', form.name)
+    fd.append('stage', form.stage)
+    fd.append('industry', form.industry)
+    fd.append('location', form.location)
+    fd.append('website_url', form.website_url)
+    fd.append('prototype_url', form.prototype_url)
+    fd.append('custom_prompt', form.custom_prompt)
+    for (const file of selectedFiles.value) {
+      fd.append('files', file)
+    }
+    const res = await startupApi.createWorkspace(fd)
+    const startupId = res.data?.startup?.id
+    if (startupId) {
+      router.push(`/workspace/${startupId}`)
+    }
+  } catch (err) {
+    errorMsg.value = err.message || 'Failed to create startup workspace'
+  } finally {
+    submitting.value = false
   }
 }
 
-const handleDragLeave = (e) => {
-  isDragOver.value = false
+function openWorkspace(id) {
+  router.push(`/workspace/${id}`)
 }
 
-const handleDrop = (e) => {
-  isDragOver.value = false
-  if (loading.value) return
-  
-  const droppedFiles = Array.from(e.dataTransfer.files)
-  addFiles(droppedFiles)
+async function deleteWorkspace(id) {
+  try {
+    await startupApi.deleteWorkspace(id)
+    workspaces.value = workspaces.value.filter(w => w.id !== id)
+  } catch (err) {
+    console.error('Delete failed', err)
+  }
 }
 
-// 添加文件
-const addFiles = (newFiles) => {
-  const validFiles = newFiles.filter(file => {
-    const ext = file.name.split('.').pop().toLowerCase()
-    return ['pdf', 'md', 'txt'].includes(ext)
-  })
-  files.value.push(...validFiles)
-}
-
-// 移除文件
-const removeFile = (index) => {
-  files.value.splice(index, 1)
-}
-
-// 滚动到底部
-const scrollToBottom = () => {
-  window.scrollTo({
-    top: document.body.scrollHeight,
-    behavior: 'smooth'
-  })
-}
-
-// 开始模拟 - 立即跳转，API调用在Process页面进行
-const startSimulation = () => {
-  if (!canSubmit.value || loading.value) return
-  
-  // 存储待上传的数据
-  import('../store/pendingUpload.js').then(({ setPendingUpload }) => {
-    setPendingUpload(files.value, formData.value.simulationRequirement)
-    
-    // 立即跳转到Process页面（使用特殊标识表示新建项目）
-    router.push({
-      name: 'Process',
-      params: { projectId: 'new' }
-    })
-  })
-}
+onMounted(loadWorkspaces)
 </script>
 
 <style scoped>
-/* 全局变量与重置 */
-:root {
-  --black: #000000;
-  --white: #FFFFFF;
-  --orange: #FF4500;
-  --gray-light: #F5F5F5;
-  --gray-text: #666666;
-  --border: #E5E5E5;
-  /* 
-    使用 Space Grotesk 作为主要标题字体，JetBrains Mono 作为代码/标签字体
-    确保已在 index.html 引入这些 Google Fonts 
-  */
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-sans: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
-  --font-cn: 'Noto Sans SC', system-ui, sans-serif;
-}
-
 .home-container {
   min-height: 100vh;
-  background: var(--white);
-  font-family: var(--font-sans);
-  color: var(--black);
+  background: #ffffff;
+  color: #0d0d0f;
 }
 
-/* 顶部导航 */
 .navbar {
-  height: 60px;
-  background: var(--black);
-  color: var(--white);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 40px;
+  padding: 18px 48px;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  z-index: 20;
 }
 
 .nav-brand {
-  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 800;
-  letter-spacing: 1px;
-  font-size: 1.2rem;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
 }
 
 .nav-links {
   display: flex;
-  align-items: center;
-  gap: 16px;
+  gap: 24px;
 }
 
-.github-link {
-  color: var(--white);
+.nav-link {
+  color: #0d0d0f;
   text-decoration: none;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: opacity 0.2s;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-.github-link:hover {
-  opacity: 0.8;
+.nav-link:hover {
+  color: #ff6b2c;
 }
 
-.arrow {
-  font-family: sans-serif;
-}
-
-/* 主要内容区 */
 .main-content {
-  max-width: 1400px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 60px 40px;
+  padding: 48px 32px 80px;
 }
 
-/* Hero 区域 */
 .hero-section {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 80px;
-  position: relative;
-}
-
-.hero-left {
-  flex: 1;
-  padding-right: 60px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+  padding-bottom: 56px;
+  border-bottom: 1px solid #e5e5e5;
 }
 
 .tag-row {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-}
-
-.orange-tag {
-  background: var(--orange);
-  color: var(--white);
-  padding: 4px 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  font-size: 0.75rem;
-}
-
-.version-text {
-  color: #999;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-}
-
-.main-title {
-  font-size: 4.5rem;
-  line-height: 1.2;
-  font-weight: 500;
-  margin: 0 0 40px 0;
-  letter-spacing: -2px;
-  color: var(--black);
-}
-
-.gradient-text {
-  background: linear-gradient(90deg, #000000 0%, #444444 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-}
-
-.hero-desc {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: var(--gray-text);
-  max-width: 640px;
-  margin-bottom: 50px;
-  font-weight: 400;
-  text-align: justify;
-}
-
-.hero-desc p {
-  margin-bottom: 1.5rem;
-}
-
-.highlight-bold {
-  color: var(--black);
-  font-weight: 700;
-}
-
-.highlight-orange {
-  color: var(--orange);
-  font-weight: 700;
-  font-family: var(--font-mono);
-}
-
-.highlight-code {
-  background: rgba(0, 0, 0, 0.05);
-  padding: 2px 6px;
-  border-radius: 2px;
-  font-family: var(--font-mono);
-  font-size: 0.9em;
-  color: var(--black);
-  font-weight: 600;
-}
-
-.slogan-text {
-  font-size: 1.2rem;
-  font-weight: 520;
-  color: var(--black);
-  letter-spacing: 1px;
-  border-left: 3px solid var(--orange);
-  padding-left: 15px;
-  margin-top: 20px;
-}
-
-.blinking-cursor {
-  color: var(--orange);
-  animation: blink 1s step-end infinite;
-  font-weight: 700;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.decoration-square {
-  width: 16px;
-  height: 16px;
-  background: var(--orange);
-}
-
-.hero-right {
-  flex: 0.8;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-end;
-}
-
-.logo-container {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  padding-right: 40px;
-}
-
-.hero-logo {
-  max-width: 500px; /* 调整logo大小 */
-  width: 100%;
-}
-
-.scroll-down-btn {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--border);
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: var(--orange);
-  font-size: 1.2rem;
-  transition: all 0.2s;
-}
-
-.scroll-down-btn:hover {
-  border-color: var(--orange);
-}
-
-/* Dashboard 双栏布局 */
-.dashboard-section {
-  display: flex;
-  gap: 60px;
-  border-top: 1px solid var(--border);
-  padding-top: 60px;
-  align-items: flex-start;
-}
-
-.dashboard-section .left-panel,
-.dashboard-section .right-panel {
-  display: flex;
-  flex-direction: column;
-}
-
-/* 左侧面板 */
-.left-panel {
-  flex: 0.8;
-}
-
-.panel-header {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: #999;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  gap: 12px;
   margin-bottom: 20px;
 }
 
-.status-dot {
-  color: var(--orange);
-  font-size: 0.8rem;
-}
-
-.section-title {
-  font-size: 2rem;
-  font-weight: 520;
-  margin: 0 0 15px 0;
-}
-
-.section-desc {
-  color: var(--gray-text);
-  margin-bottom: 25px;
-  line-height: 1.6;
-}
-
-.metrics-row {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 15px;
-}
-
-.metric-card {
-  border: 1px solid var(--border);
-  padding: 20px 30px;
-  min-width: 150px;
-}
-
-.metric-value {
-  font-family: var(--font-mono);
-  font-size: 1.8rem;
-  font-weight: 520;
-  margin-bottom: 5px;
-}
-
-.metric-label {
-  font-size: 0.85rem;
-  color: #999;
-}
-
-/* 项目模拟步骤介绍 */
-.steps-container {
-  border: 1px solid var(--border);
-  padding: 30px;
-  position: relative;
-}
-
-.steps-header {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: #999;
-  margin-bottom: 25px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.diamond-icon {
-  font-size: 1.2rem;
-  line-height: 1;
-}
-
-.workflow-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.workflow-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-}
-
-.step-num {
-  font-family: var(--font-mono);
+.orange-tag {
+  background: #ff6b2c;
+  color: #ffffff;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--black);
-  opacity: 0.3;
+  padding: 4px 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-.step-info {
-  flex: 1;
-}
-
-.step-title {
-  font-weight: 520;
-  font-size: 1rem;
-  margin-bottom: 4px;
-}
-
-.step-desc {
-  font-size: 0.85rem;
-  color: var(--gray-text);
-}
-
-/* 右侧交互控制台 */
-.right-panel {
-  flex: 1.2;
-}
-
-.console-box {
-  border: 1px solid #CCC; /* 外部实线 */
-  padding: 8px; /* 内边距形成双重边框感 */
-}
-
-.console-section {
-  padding: 20px;
-}
-
-.console-section.btn-section {
-  padding-top: 0;
-}
-
-.console-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 15px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+.version-text {
+  font-size: 12px;
   color: #666;
 }
 
-.upload-zone {
-  border: 1px dashed #CCC;
-  height: 200px;
-  overflow-y: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s;
-  background: #FAFAFA;
+.main-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 54px;
+  line-height: 1.05;
+  font-weight: 800;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
 }
 
-.upload-zone.has-files {
-  align-items: flex-start;
+.gradient-text {
+  background: linear-gradient(90deg, #ff6b2c, #d946ef);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.upload-zone:hover {
-  background: #F0F0F0;
-  border-color: #999;
+.hero-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #333;
 }
 
-.upload-placeholder {
+.highlight-bold {
+  font-weight: 700;
+  color: #0d0d0f;
+}
+
+.highlight-orange {
+  color: #ff6b2c;
+  font-weight: 700;
+}
+
+.highlight-code {
+  background: #f4f4f5;
+  padding: 2px 6px;
+  border: 1px solid #ddd;
+  font-size: 13px;
+}
+
+.slogan-text {
+  margin-top: 16px;
+  font-weight: 700;
+  color: #0d0d0f;
+}
+
+.blinking-cursor {
+  color: #ff6b2c;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.prism-card {
+  background: #0d0d0f;
+  color: #ffffff;
+  padding: 28px;
+  border: 2px solid #0d0d0f;
+}
+
+.prism-header {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #ff6b2c;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.module-pill {
+  background: #1a1a1f;
+  border: 1px solid #2e2e36;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #e4e4e7;
+}
+
+.hero-cta {
+  display: block;
   text-align: center;
+  background: #ff6b2c;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-.upload-icon {
-  width: 40px;
-  height: 40px;
-  border: 1px solid #DDD;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 15px;
-  color: #999;
+.studio-section {
+  padding: 56px 0;
+  border-bottom: 1px solid #e5e5e5;
 }
 
-.upload-title {
-  font-weight: 500;
-  font-size: 0.9rem;
-  margin-bottom: 5px;
+.panel-header {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #666;
+  margin-bottom: 8px;
 }
 
-.upload-hint {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: #999;
+.status-dot {
+  color: #ff6b2c;
 }
 
-.file-list {
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.section-desc {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.studio-card {
+  border: 2px solid #0d0d0f;
+  padding: 28px;
+  background: #fafafa;
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.field-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.field-group input,
+.field-group select {
   width: 100%;
-  padding: 15px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.input-box {
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.file-item {
+.input-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #0d0d0f;
+}
+
+.mono-input,
+.mono-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.input-hint {
+  font-size: 12px;
+  color: #666;
+}
+
+.dropzone {
+  border: 1.5px dashed #94a3b8;
+  padding: 22px;
+  text-align: center;
+  cursor: pointer;
+  background: #f8fafc;
+}
+
+.dropzone.dragging {
+  border-color: #ff6b2c;
+  background: #fff7ed;
+}
+
+.dropzone-text {
+  font-size: 13px;
+}
+
+.dropzone-sub {
+  font-size: 11px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.file-chip {
+  background: #0d0d0f;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 10px;
   display: flex;
   align-items: center;
-  background: var(--white);
-  padding: 8px 12px;
-  border: 1px solid #EEE;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  gap: 8px;
 }
 
-.file-name {
-  flex: 1;
-  margin: 0 10px;
-}
-
-.remove-btn {
+.remove-file {
   background: none;
   border: none;
+  color: #ff6b2c;
   cursor: pointer;
-  font-size: 1.2rem;
-  color: #999;
-}
-
-.console-divider {
-  display: flex;
-  align-items: center;
-  margin: 10px 0;
-}
-
-.console-divider::before,
-.console-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: #EEE;
-}
-
-.console-divider span {
-  padding: 0 15px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: #BBB;
-  letter-spacing: 1px;
-}
-
-.input-wrapper {
-  position: relative;
-  border: 1px solid #DDD;
-  background: #FAFAFA;
-}
-
-.code-input {
-  width: 100%;
-  border: none;
-  background: transparent;
-  padding: 20px;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  resize: vertical;
-  outline: none;
-  min-height: 150px;
-}
-
-.model-badge {
-  position: absolute;
-  bottom: 10px;
-  right: 15px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: #AAA;
-}
-
-.start-engine-btn {
-  width: 100%;
-  background: var(--black);
-  color: var(--white);
-  border: none;
-  padding: 20px;
-  font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 1.1rem;
+}
+
+.error-banner {
+  margin-top: 16px;
+  padding: 12px;
+  background: #fef2f2;
+  border: 1px solid #ef4444;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.studio-footer {
+  margin-top: 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+}
+
+.input-summary {
+  font-size: 12px;
+  color: #888;
+}
+
+.input-summary span.active {
+  color: #ff6b2c;
+  font-weight: 700;
+}
+
+.launch-btn {
+  background: #0d0d0f;
+  color: #ffffff;
+  border: none;
+  padding: 14px 28px;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   cursor: pointer;
-  transition: all 0.3s ease;
-  letter-spacing: 1px;
-  position: relative;
+}
+
+.launch-btn:hover:not(:disabled) {
+  background: #ff6b2c;
+}
+
+.launch-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.workspaces-section {
+  padding-top: 56px;
+}
+
+.workspaces-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.refresh-btn {
+  background: #fff;
+  border: 1px solid #0d0d0f;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.empty-state {
+  padding: 40px;
+  border: 1px dashed #ccc;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.workspace-card {
+  border: 1.5px solid #0d0d0f;
+  padding: 20px;
+  cursor: pointer;
+  background: #fff;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.workspace-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 #ff6b2c;
+}
+
+.ws-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.ws-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ws-meta {
+  font-size: 11px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.delete-ws-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #999;
+  cursor: pointer;
+}
+
+.delete-ws-btn:hover {
+  color: #ef4444;
+}
+
+.ws-tagline {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-/* 可点击状态（非禁用） */
-.start-engine-btn:not(:disabled) {
-  background: var(--black);
-  border: 1px solid var(--black);
-  animation: pulse-border 2s infinite;
+.ws-counts {
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0d0d0f;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
 }
 
-.start-engine-btn:hover:not(:disabled) {
-  background: var(--orange);
-  border-color: var(--orange);
-  transform: translateY(-2px);
-}
-
-.start-engine-btn:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.start-engine-btn:disabled {
-  background: #E5E5E5;
-  color: #999;
-  cursor: not-allowed;
-  transform: none;
-  border: 1px solid #E5E5E5;
-}
-
-/* 引导动画：微妙的边框脉冲 */
-@keyframes pulse-border {
-  0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.2); }
-  70% { box-shadow: 0 0 0 6px rgba(0, 0, 0, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
-}
-
-/* 响应式适配 */
-@media (max-width: 1024px) {
-  .dashboard-section {
-    flex-direction: column;
+@media (max-width: 960px) {
+  .hero-section,
+  .inputs-grid,
+  .meta-row,
+  .workspace-grid {
+    grid-template-columns: 1fr;
   }
-  
-  .hero-section {
-    flex-direction: column;
-  }
-  
-  .hero-left {
-    padding-right: 0;
-    margin-bottom: 40px;
-  }
-  
-  .hero-logo {
-    max-width: 200px;
-    margin-bottom: 20px;
-  }
-}
-</style>
-
-<style>
-/* English locale adjustments (unscoped to target html[lang]) */
-html[lang="en"] .main-title {
-  font-size: 3.5rem;
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  letter-spacing: -1px;
-}
-
-html[lang="en"] .hero-desc {
-  text-align: left;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  letter-spacing: 0;
-}
-
-html[lang="en"] .slogan-text {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  letter-spacing: 0;
-}
-
-html[lang="en"] .tag-row {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-html[lang="en"] .navbar .nav-links {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-/* Left pane: system status + workflow */
-html[lang="en"] .status-section {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-html[lang="en"] .status-section .status-ready {
-  font-size: 1.6rem;
-}
-
-html[lang="en"] .status-section .metric-value {
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 1.4rem;
-}
-
-html[lang="en"] .workflow-list .step-title {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-html[lang="en"] .workflow-list .step-desc {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-  font-size: 0.72rem !important;
-  line-height: 1.4 !important;
-}
-
-html[lang="en"] .workflow-list {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 </style>

@@ -61,7 +61,7 @@ def _read_text_with_fallback(file_path: str) -> str:
 class FileParser:
     """文件解析器"""
     
-    SUPPORTED_EXTENSIONS = {'.pdf', '.md', '.markdown', '.txt'}
+    SUPPORTED_EXTENSIONS = {'.pdf', '.md', '.markdown', '.txt', '.docx', '.pptx', '.csv'}
     
     @classmethod
     def is_supported(cls, file_path: str) -> bool:
@@ -100,12 +100,120 @@ class FileParser:
         
         if suffix == '.pdf':
             return cls._extract_from_pdf(file_path)
+        elif suffix == '.docx':
+            return cls._extract_from_docx(file_path)
+        elif suffix == '.pptx':
+            return cls._extract_from_pptx(file_path)
         elif suffix in {'.md', '.markdown'}:
             return cls._extract_from_md(file_path)
-        elif suffix == '.txt':
+        elif suffix in {'.txt', '.csv'}:
             return cls._extract_from_txt(file_path)
         
-        raise ValueError(f"无法处理的文件格式: {suffix}")
+        raise ValueError(f"Unsupported file format: {suffix}")
+
+    @classmethod
+    def extract_slides(cls, file_path: str) -> List[dict]:
+        """Extract structured slides/pages/sections for pitch deck analysis."""
+        path = Path(file_path)
+        if not path.exists():
+            raise FileNotFoundError(f"File not found: {file_path}")
+        suffix = path.suffix.lower()
+
+        if suffix == '.pptx':
+            from pptx import Presentation
+            prs = Presentation(file_path)
+            slides = []
+            for idx, slide in enumerate(prs.slides, 1):
+                title = ""
+                body_parts = []
+                for shape in slide.shapes:
+                    if not getattr(shape, "has_text_frame", False):
+                        continue
+                    txt = shape.text_frame.text.strip()
+                    if not txt:
+                        continue
+                    if not title and slide.shapes.title == shape:
+                        title = txt
+                    else:
+                        body_parts.append(txt)
+                notes = ""
+                if slide.has_notes_slide and slide.notes_slide.notes_text_frame:
+                    notes = slide.notes_slide.notes_text_frame.text.strip()
+                content = "\n".join(body_parts)
+                if notes:
+                    content = f"{content}\n[Speaker Notes]: {notes}".strip()
+                slides.append({
+                    "index": idx,
+                    "title": title or f"Slide {idx}",
+                    "content": content or title or "(Empty slide)"
+                })
+            return slides
+
+        if suffix == '.pdf':
+            import fitz
+            slides = []
+            with fitz.open(file_path) as doc:
+                for idx, page in enumerate(doc, 1):
+                    txt = page.get_text().strip()
+                    first_line = txt.splitlines()[0].strip() if txt else f"Page {idx}"
+                    slides.append({
+                        "index": idx,
+                        "title": first_line[:90] if first_line else f"Page {idx}",
+                        "content": txt or "(No extractable text on page)"
+                    })
+            return slides
+
+        # Fallback for DOCX, MD, TXT: split into logical sections
+        full_text = cls.extract_text(file_path)
+        sections = [s.strip() for s in full_text.split("\n\n") if s.strip()]
+        grouped = []
+        buf = []
+        for sec in sections:
+            buf.append(sec)
+            if sum(len(x) for x in buf) >= 600:
+                chunk = "\n\n".join(buf)
+                first_line = chunk.splitlines()[0].strip()[:90]
+                grouped.append({"index": len(grouped) + 1, "title": first_line, "content": chunk})
+                buf = []
+        if buf:
+            chunk = "\n\n".join(buf)
+            first_line = chunk.splitlines()[0].strip()[:90]
+            grouped.append({"index": len(grouped) + 1, "title": first_line, "content": chunk})
+        return grouped or [{"index": 1, "title": path.name, "content": full_text[:2000]}]
+
+    @staticmethod
+    def _extract_from_docx(file_path: str) -> str:
+        """Extract text from a DOCX document including paragraphs and tables."""
+        from docx import Document
+        doc = Document(file_path)
+        parts = [p.text.strip() for p in doc.paragraphs if p.text and p.text.strip()]
+        for table in doc.tables:
+            for row in table.rows:
+                cells = [c.text.strip() for c in row.cells if c.text and c.text.strip()]
+                if cells:
+                    parts.append(" | ".join(cells))
+        return "\n\n".join(parts)
+
+    @staticmethod
+    def _extract_from_pptx(file_path: str) -> str:
+        """Extract text from a PPTX presentation slide by slide."""
+        from pptx import Presentation
+        prs = Presentation(file_path)
+        slide_texts = []
+        for idx, slide in enumerate(prs.slides, 1):
+            parts = []
+            for shape in slide.shapes:
+                if getattr(shape, "has_text_frame", False):
+                    txt = shape.text_frame.text.strip()
+                    if txt:
+                        parts.append(txt)
+            if slide.has_notes_slide and slide.notes_slide.notes_text_frame:
+                notes = slide.notes_slide.notes_text_frame.text.strip()
+                if notes:
+                    parts.append(f"[Speaker Notes]: {notes}")
+            if parts:
+                slide_texts.append(f"--- Slide {idx} ---\n" + "\n".join(parts))
+        return "\n\n".join(slide_texts)
     
     @staticmethod
     def _extract_from_pdf(file_path: str) -> str:

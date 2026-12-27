@@ -26,21 +26,21 @@
     "files": "files"
   },
   "meta": {
-    "title": "MiroFish - Predict Everything",
-    "description": "MiroFish - Social Media Opinion Simulation System"
+    "title": "SEED SPECTROMETER — Startup Intelligence & Simulation",
+    "description": "SEED SPECTROMETER — AI-Powered Startup Evaluation, Simulation & Investor Intelligence"
   },
   "nav": {
-    "visitGithub": "Visit our Github page"
+    "visitGithub": "Workspaces"
   },
   "home": {
-    "tagline": "Concise & Universal Swarm Intelligence Engine",
-    "version": "/ v0.1-Preview",
-    "heroTitle1": "Upload Reports,",
-    "heroTitle2": "Predict the Future",
-    "heroDesc": "From a single document, {brand} extracts reality seeds to auto-generate a parallel world with up to {agentScale}. Inject variables from a god's-eye view to find the {optimalSolution} in complex group dynamics.",
-    "heroDescBrand": "MiroFish",
-    "heroDescAgentScale": "million-scale Agents",
-    "heroDescOptimalSolution": "\"local optimum\"",
+    "tagline": "AI-Powered Startup Evaluation & Swarm Simulation Ecosystem",
+    "version": "/ v1.0",
+    "heroTitle1": "Analyze Your Seed,",
+    "heroTitle2": "Simulate the Future",
+    "heroDesc": "From a pitch deck, website, prototype, or prompt, {brand} extracts startup reality seeds to auto-generate a parallel market world with {agentScale}. Inject strategic variables from a god's-eye view to find the {optimalSolution} before going to market.",
+    "heroDescBrand": "Seed Spectrometer",
+    "heroDescAgentScale": "specialized AI Agents",
+    "heroDescOptimalSolution": "\"winning trajectory\"",
     "slogan": "Let Agents rehearse the future, let decisions prevail",
     "systemStatus": "System Status",
     "systemReady": "Ready",
@@ -61,13 +61,13 @@
     "step05Title": "Interaction",
     "step05Desc": "Chat with any simulated individual & converse with ReportAgent",
     "realitySeed": "01 / Reality Seed",
-    "supportedFormats": "Formats: PDF, MD, TXT",
+    "supportedFormats": "Formats: PDF, DOCX, PPTX, MD, TXT",
     "dragToUpload": "Drag files to upload",
     "orBrowse": "or click to browse files",
     "inputParams": "Input Parameters",
     "simulationPrompt": ">_ 02 / Simulation Prompt",
     "promptPlaceholder": "// Describe your simulation or prediction requirement in natural language",
-    "engineBadge": "Engine: MiroFish-V1.0",
+    "engineBadge": "Engine: SeedSpectrometer-V1.0",
     "startEngine": "Start Engine",
     "initializing": "Initializing..."
   },
@@ -75,7 +75,13 @@
     "layoutGraph": "Graph",
     "layoutSplit": "Split",
     "layoutWorkbench": "Workbench",
-    "stepNames": ["Graph Build", "Env Setup", "Run Simulation", "Report Generation", "Deep Interaction"]
+    "stepNames": [
+      "Graph Build",
+      "Env Setup",
+      "Run Simulation",
+      "Report Generation",
+      "Deep Interaction"
+    ]
   },
   "step1": {
     "ontologyGeneration": "Ontology Generation",
@@ -145,7 +151,7 @@
     "setupComplete": "Setup Complete",
     "setupCompleteDesc": "Simulation environment is ready. You can now start the simulation.",
     "roundsConfig": "Simulation Rounds Configuration",
-    "roundsConfigDesc": "MiroFish auto-plans to simulate {hours} real-world hours, each round representing {minutesPerRound} minutes of elapsed time",
+    "roundsConfigDesc": "Seed Spectrometer auto-plans to simulate {hours} real-world hours, each round representing {minutesPerRound} minutes of elapsed time",
     "customToggle": "Custom",
     "roundsUnit": "rounds",
     "estimatedDuration": "For 100 Agents: est. ~{minutes} minutes",
@@ -257,7 +263,7 @@
     "selectChatTarget": "Select chat target",
     "sendSurvey": "Send survey to the world",
     "reportAgentChat": "Report Agent - Chat",
-    "reportAgentDesc": "A conversational version of the report generation agent with access to 4 professional tools and MiroFish's complete memory",
+    "reportAgentDesc": "A conversational version of the report generation agent with access to 4 professional tools and Seed Spectrometer's complete memory",
     "toolInsightForge": "InsightForge Deep Attribution",
     "toolInsightForgeDesc": "Aligns real-world seed data with simulation state, combining Global/Local Memory for cross-temporal deep attribution analysis",
     "toolPanoramaSearch": "PanoramaSearch Full Tracking",
