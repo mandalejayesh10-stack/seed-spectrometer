@@ -1,5 +1,5 @@
 <template>
-  <div class="ws-shell">
+  <div ref="wsRoot" class="ws-shell">
     <nav class="navbar">
       <div class="nav-left">
         <div class="nav-brand" @click="router.push('/')">
@@ -609,12 +609,15 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { gsap } from 'gsap'
 import { startupApi } from '../api/startup'
 
 const route = useRoute()
 const router = useRouter()
+const wsRoot = ref(null)
+let gsapCtx = null
 const startupId = computed(() => route.params.startupId)
 
 const loading = ref(true)
@@ -850,7 +853,51 @@ async function runScenarioSim() {
   }
 }
 
-onMounted(fetchWorkspace)
+function animateActivePanel() {
+  if (!wsRoot.value || !gsapCtx) return
+  gsapCtx.add(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.ws-main .panel > *', {
+        autoAlpha: 0,
+        y: 14,
+        stagger: 0.05,
+        duration: 0.35,
+        ease: 'power2.out',
+        clearProps: 'all'
+      })
+    })
+  })
+}
+
+watch(activeTab, async () => {
+  await nextTick()
+  animateActivePanel()
+})
+
+onMounted(async () => {
+  await fetchWorkspace()
+  await nextTick()
+  if (!wsRoot.value) return
+  gsapCtx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.sidebar .tab-btn', {
+        autoAlpha: 0,
+        x: -12,
+        stagger: 0.04,
+        duration: 0.35,
+        ease: 'power2.out',
+        clearProps: 'all'
+      })
+      animateActivePanel()
+    })
+  }, wsRoot.value)
+})
+
+onUnmounted(() => {
+  gsapCtx?.revert()
+})
 </script>
 
 <style scoped>

@@ -1,5 +1,5 @@
 <template>
-  <div class="home-container">
+  <div ref="homeRoot" class="home-container">
     <nav class="navbar">
       <div class="nav-brand">
         <svg class="brand-icon" viewBox="0 0 64 64" fill="none">
@@ -250,11 +250,14 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { gsap } from 'gsap'
 import { startupApi } from '../api/startup'
 
 const router = useRouter()
+const homeRoot = ref(null)
+let gsapCtx = null
 const workspaces = ref([])
 const loadingWorkspaces = ref(false)
 const submitting = ref(false)
@@ -308,6 +311,22 @@ async function loadWorkspaces() {
   try {
     const res = await startupApi.listWorkspaces()
     workspaces.value = res.data || []
+    await nextTick()
+    if (homeRoot.value && workspaces.value.length > 0) {
+      gsapCtx?.add(() => {
+        const mm = gsap.matchMedia()
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+          gsap.from('.workspace-card', {
+            autoAlpha: 0,
+            y: 20,
+            stagger: 0.06,
+            duration: 0.45,
+            ease: 'power2.out',
+            clearProps: 'all'
+          })
+        })
+      })
+    }
   } catch (err) {
     console.error('Failed to load workspaces', err)
   } finally {
@@ -356,7 +375,40 @@ async function deleteWorkspace(id) {
   }
 }
 
-onMounted(loadWorkspaces)
+onMounted(() => {
+  loadWorkspaces()
+  if (!homeRoot.value) return
+
+  gsapCtx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      tl.from('.tag-row', { autoAlpha: 0, y: 16, duration: 0.45 })
+        .from('.main-title', { autoAlpha: 0, y: 24, duration: 0.55 }, '-=0.25')
+        .from('.hero-desc p', { autoAlpha: 0, y: 16, stagger: 0.1, duration: 0.45 }, '-=0.3')
+        .from('.prism-card', { autoAlpha: 0, x: 24, duration: 0.55 }, '-=0.4')
+        .from('.module-pill', { autoAlpha: 0, scale: 0.94, stagger: 0.04, duration: 0.3, clearProps: 'all' }, '-=0.3')
+
+      gsap.from('.input-box', {
+        scrollTrigger: {
+          trigger: '.studio-card',
+          start: 'top 85%',
+          once: true
+        },
+        autoAlpha: 0,
+        y: 22,
+        stagger: 0.08,
+        duration: 0.45,
+        ease: 'power2.out',
+        clearProps: 'all'
+      })
+    })
+  }, homeRoot.value)
+})
+
+onUnmounted(() => {
+  gsapCtx?.revert()
+})
 </script>
 
 <style scoped>
