@@ -4,6 +4,7 @@ Handles Unified Startup Workspaces, multi-input ingestion (website, prototype,
 documents, custom prompt), and all 7 AI evaluation/simulation engines.
 """
 
+import os
 import traceback
 from pathlib import Path
 from typing import Any, Dict, List
@@ -16,6 +17,7 @@ from ..db import StartupRepository, init_db
 from ..services.startup_intelligence import StartupIntelligenceService, build_startup_context
 from ..services.web_ingestor import fetch_url_content
 from ..utils.file_parser import FileParser
+from ..utils.llm_client import LLMClient
 from ..utils.logger import get_logger
 
 logger = get_logger("seed_spectrometer.api.startup")
@@ -406,3 +408,134 @@ def run_scenario_simulation(startup_id: str):
     except Exception as exc:
         logger.error(f"Scenario simulation failed: {exc}\n{traceback.format_exc()}")
         return jsonify({"success": False, "error": str(exc)}), 500
+
+
+def _mask_secret(secret: str) -> str:
+    if not secret:
+        return ""
+    if len(secret) <= 8:
+        return "*" * len(secret)
+    return f"{secret[:4]}...{secret[-4:]}"
+
+
+def _detect_provider(base_url: str) -> str:
+    u = (base_url or "").lower()
+    if "generativelanguage.googleapis.com" in u:
+        return "gemini"
+    if "api.openai.com" in u:
+        return "openai"
+    return "custom"
+
+
+def _persist_env_vars(updates: Dict[str, str]) -> None:
+    env_path = Path(Config.ENV_FILE_PATH) if hasattr(Config, "ENV_FILE_PATH") else Path(__file__).resolve().parents[3] / ".env"
+    lines: List[str] = []
+    if env_path.exists():
+        lines = env_path.read_text(encoding="utf-8").splitlines()
+
+    remaining = dict(updates)
+    new_lines: List[str] = []
+    for line in lines:
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or "=" not in line:
+            new_lines.append(line)
+            continue
+        key = line.split("=", 1)[0].strip()
+        if key in remaining:
+            new_lines.append(f"{key}={remaining.pop(key)}")
+        else:
+            new_lines.append(line)
+
+    for key, val in remaining.items():
+        new_lines.append(f"{key}={val}")
+
+    env_path.parent.mkdir(parents=True, exist_ok=True)
+    env_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+
+
+@startup_bp.route("/settings/llm", methods=["GET"])
+def get_llm_settings():
+    api_key = Config.LLM_API_KEY or ""
+    base_url = Config.LLM_BASE_URL or ""
+    model_name = Config.LLM_MODEL_NAME or ""
+    return jsonify({
+        "success": True,
+        "data": {
+            "has_api_key": bool(api_key),
+            "masked_api_key": _mask_secret(api_key),
+            "base_url": base_url,
+            "model_name": model_name,
+            "provider": _detect_provider(base_url),
+            "zep_configured": bool(Config.ZEP_API_KEY),
+        },
+    })
+
+
+@startup_bp.route("/settings/llm", methods=["POST"])
+def update_llm_settings():
+    body = request.get_json(silent=True) or {}
+    provider = (body.get("provider") or "gemini").strip().lower()
+    api_key = (body.get("api_key") or "").strip()
+    base_url = (body.get("base_url") or "").strip()
+    model_name = (body.get("model_name") or "").strip()
+
+    if provider == "gemini":
+        base_url = base_url or "https://generativelanguage.googleapis.com/v1beta/openai/"
+        model_name = model_name or "gemini-2.5-flash"
+    elif provider == "openai":
+        base_url = base_url or "https://api.openai.com/v1"
+        model_name = model_name or "gpt-4o-mini"
+
+    final_key = api_key or Config.LLM_API_KEY or ""
+    if not final_key:
+        return jsonify({"success": False, "error": "API key is required."}), 400
+    if not base_url:
+        return jsonify({"success": False, "error": "Base URL is required."}), 400
+    if not model_name:
+        return jsonify({"success": False, "error": "Model name is required."}), 400
+
+    Config.LLM_API_KEY = final_key
+    Config.LLM_BASE_URL = base_url
+    Config.LLM_MODEL_NAME = model_name
+    os.environ["LLM_API_KEY"] = final_key
+    os.environ["LLM_BASE_URL"] = base_url
+    os.environ["LLM_MODEL_NAME"] = model_name
+
+    _persist_env_vars({
+        "LLM_API_KEY": final_key,
+        "LLM_BASE_URL": base_url,
+        "LLM_MODEL_NAME": model_name,
+    })
+
+    return jsonify({
+        "success": True,
+        "data": {
+            "has_api_key": True,
+            "masked_api_key": _mask_secret(final_key),
+            "base_url": base_url,
+            "model_name": model_name,
+            "provider": _detect_provider(base_url),
+        },
+    })
+
+
+@startup_bp.route("/settings/llm/test", methods=["POST"])
+def test_llm_connection():
+    try:
+        client = LLMClient()
+        reply = client.chat(
+            messages=[{"role": "user", "content": "Reply with exactly: OK"}],
+            temperature=0.0,
+            max_tokens=16,
+        )
+        return jsonify({
+            "success": True,
+            "data": {
+                "model": client.model,
+                "base_url": client.base_url,
+                "reply": reply[:100],
+            },
+        })
+    except Exception as exc:
+        logger.warning(f"LLM connection test failed: {exc}")
+        return jsonify({"success": False, "error": str(exc)}), 400

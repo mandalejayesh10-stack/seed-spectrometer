@@ -23,8 +23,12 @@
           <a href="#workspaces" class="nav-link">
             Workspaces <span class="nav-count mono">{{ workspaces.length }}</span>
           </a>
+          <button type="button" class="api-key-btn" @click="apiModalOpen = true">
+            API Key / Model
+          </button>
         </div>
       </nav>
+      <ApiConfigModal :open="apiModalOpen" @close="apiModalOpen = false" />
 
       <div class="hero-grid">
         <div class="hero-copy">
@@ -283,10 +287,12 @@ import { computed, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { gsap } from 'gsap'
 import { startupApi } from '../api/startup'
+import ApiConfigModal from '../components/ApiConfigModal.vue'
 
 const router = useRouter()
 const homeRoot = ref(null)
 let gsapCtx = null
+const apiModalOpen = ref(false)
 
 const workspaces = ref([])
 const loadingWorkspaces = ref(false)
@@ -520,6 +526,21 @@ onUnmounted(() => {
   padding: 2px 7px;
   border-radius: 999px;
   font-size: 11px;
+}
+
+.api-key-btn {
+  background: rgba(255, 90, 54, 0.16);
+  color: #ff8a6d;
+  border: 1px solid rgba(255, 90, 54, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.api-key-btn:hover {
+  background: rgba(255, 90, 54, 0.28);
 }
 
 .hero-grid {

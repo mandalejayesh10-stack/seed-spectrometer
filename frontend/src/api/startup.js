@@ -66,5 +66,17 @@ export const startupApi = {
       scenario_type: scenarioType,
       params
     })
+  },
+
+  getLlmSettings() {
+    return service.get('/api/startup/settings/llm')
+  },
+
+  updateLlmSettings(payload) {
+    return service.post('/api/startup/settings/llm', payload)
+  },
+
+  testLlmConnection() {
+    return service.post('/api/startup/settings/llm/test')
   }
 }

@@ -314,3 +314,38 @@ def test_workspace_create_with_file_upload_and_all_ai_features(client, tmp_path)
     assert len(final_ws["investor_matches"]) == 1
     assert len(final_ws["investor_outreach"]) == 1
     assert len(final_ws["simulations"]) == 2
+
+
+def test_llm_settings_get_update_and_test(client, tmp_path, monkeypatch):
+    env_file = tmp_path / ".env"
+    monkeypatch.setattr(Config, "ENV_FILE_PATH", str(env_file), raising=False)
+    monkeypatch.setattr(Config, "LLM_API_KEY", "AIzaSyTestKey123456")
+    monkeypatch.setattr(Config, "LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
+    monkeypatch.setattr(Config, "LLM_MODEL_NAME", "gemini-2.5-flash")
+
+    get_resp = client.get("/api/startup/settings/llm")
+    assert get_resp.status_code == 200
+    data = get_resp.get_json()["data"]
+    assert data["has_api_key"] is True
+    assert data["masked_api_key"] == "AIza...3456"
+    assert data["provider"] == "gemini"
+
+    post_resp = client.post(
+        "/api/startup/settings/llm",
+        json={
+            "provider": "gemini",
+            "api_key": "AIzaSyNewGeminiKey9999",
+            "model_name": "gemini-2.5-pro",
+        },
+    )
+    assert post_resp.status_code == 200
+    assert post_resp.get_json()["data"]["masked_api_key"] == "AIza...9999"
+    assert "LLM_API_KEY=AIzaSyNewGeminiKey9999" in env_file.read_text(encoding="utf-8")
+
+    with patch("app.api.startup.LLMClient") as MockLLM:
+        MockLLM.return_value.model = "gemini-2.5-pro"
+        MockLLM.return_value.base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+        MockLLM.return_value.chat.return_value = "OK"
+        test_resp = client.post("/api/startup/settings/llm/test")
+        assert test_resp.status_code == 200
+        assert test_resp.get_json()["data"]["reply"] == "OK"

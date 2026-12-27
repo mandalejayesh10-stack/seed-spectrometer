@@ -19,10 +19,12 @@
         <span class="ws-title-crumb">{{ startup?.name || 'Loading...' }}</span>
       </div>
       <div class="nav-actions">
+        <button class="ghost-btn" @click="apiModalOpen = true">API Key / Model</button>
         <button class="ghost-btn" @click="printReport">Print / Export PDF</button>
         <button class="ghost-btn" @click="router.push('/')">← All Workspaces</button>
       </div>
     </nav>
+    <ApiConfigModal :open="apiModalOpen" @close="apiModalOpen = false" />
 
     <div v-if="loading" class="center-state">Loading Unified Startup Workspace...</div>
     <div v-else-if="loadError" class="center-state error">{{ loadError }}</div>
@@ -752,11 +754,13 @@ import { useRoute, useRouter } from 'vue-router'
 import { gsap } from 'gsap'
 import { startupApi } from '../api/startup'
 import SpectrumRadar from '../components/SpectrumRadar.vue'
+import ApiConfigModal from '../components/ApiConfigModal.vue'
 
 const route = useRoute()
 const router = useRouter()
 const wsRoot = ref(null)
 let gsapCtx = null
+const apiModalOpen = ref(false)
 const startupId = computed(() => route.params.startupId)
 
 const loading = ref(true)
