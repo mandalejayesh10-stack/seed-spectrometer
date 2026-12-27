@@ -1,139 +1,181 @@
 <template>
-  <div ref="homeRoot" class="home-container">
-    <nav class="navbar">
-      <div class="nav-brand">
-        <svg class="brand-icon" viewBox="0 0 64 64" fill="none">
-          <rect width="64" height="64" rx="12" fill="#0D0D0F" />
-          <polygon points="32,12 52,48 12,48" stroke="#FFFFFF" stroke-width="3" fill="none" />
-          <line x1="6" y1="34" x2="25" y2="34" stroke="#FF6B2C" stroke-width="3" />
-          <line x1="39" y1="30" x2="58" y2="24" stroke="#FF6B2C" stroke-width="2.5" />
-          <line x1="41" y1="35" x2="58" y2="35" stroke="#FFB800" stroke-width="2.5" />
-          <line x1="43" y1="40" x2="58" y2="46" stroke="#10B981" stroke-width="2.5" />
-          <circle cx="32" cy="34" r="4" fill="#FF6B2C" />
-        </svg>
-        <span>SEED SPECTROMETER</span>
-      </div>
-      <div class="nav-links">
-        <a href="#studio" class="nav-link">New Analysis</a>
-        <a href="#workspaces" class="nav-link">Workspaces ({{ workspaces.length }})</a>
-      </div>
-    </nav>
-
-    <div class="main-content">
-      <!-- Hero Section -->
-      <section class="hero-section">
-        <div class="hero-left">
-          <div class="tag-row">
-            <span class="orange-tag">AI Startup Evaluation & Swarm Simulation Ecosystem</span>
-            <span class="version-text">/ v1.0</span>
-          </div>
-
-          <h1 class="main-title">
-            Analyze Your Seed,<br />
-            <span class="gradient-text">Simulate the Future</span>
-          </h1>
-
-          <div class="hero-desc">
-            <p>
-              From a pitch deck, website, prototype, or prompt,
-              <span class="highlight-bold">Seed Spectrometer</span> extracts startup reality seeds
-              to auto-generate a parallel market world with
-              <span class="highlight-orange">specialized AI Agents</span>. Inject strategic variables
-              from a god's-eye view to find the
-              <span class="highlight-code">"winning trajectory"</span> before going to market.
-            </p>
-            <p class="slogan-text">
-              Let Agents rehearse the future, let decisions prevail<span class="blinking-cursor">_</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="hero-right">
-          <div class="prism-card">
-            <div class="prism-header">SPECTRUM MODULES</div>
-            <div class="module-grid">
-              <div class="module-pill">01 Startup Analyzer</div>
-              <div class="module-pill">02 AI Pitch Coach</div>
-              <div class="module-pill">03 Investor Matching</div>
-              <div class="module-pill">04 Investor Outreach</div>
-              <div class="module-pill">05 Investor Intelligence</div>
-              <div class="module-pill">06 Multi-Agent Sim</div>
-              <div class="module-pill">07 Future Scenarios</div>
-              <div class="module-pill">08 Unified Workspace</div>
-            </div>
-            <a href="#studio" class="hero-cta">Initialize Startup Workspace ↓</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Multi-Input Startup Studio -->
-      <section id="studio" class="studio-section">
-        <div class="studio-header">
+  <div ref="homeRoot" class="home-shell">
+    <!-- Obsidian Top Header & Hero -->
+    <header class="obsidian-band">
+      <nav class="navbar">
+        <div class="nav-brand">
+          <svg class="brand-icon" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="14" fill="#151821" stroke="rgba(255,255,255,0.12)" />
+            <polygon points="32,12 52,48 12,48" stroke="#FFFFFF" stroke-width="2.8" fill="none" />
+            <line x1="6" y1="34" x2="25" y2="34" stroke="#FF5A36" stroke-width="3" />
+            <line x1="39" y1="30" x2="58" y2="23" stroke="#FF5A36" stroke-width="2.4" />
+            <line x1="41" y1="35" x2="58" y2="35" stroke="#F59E0B" stroke-width="2.4" />
+            <line x1="43" y1="40" x2="58" y2="47" stroke="#10B981" stroke-width="2.4" />
+            <circle cx="32" cy="34" r="4" fill="#FF5A36" />
+          </svg>
           <div>
-            <div class="panel-header"><span class="status-dot">■</span> UNIFIED INGESTION STUDIO</div>
-            <h2 class="section-title">Submit Any Combination of Startup Inputs</h2>
-            <p class="section-desc">
-              Provide any single input independently or combine all four—website link, prototype link,
-              pitch deck/business plan documents, and custom prompt.
-            </p>
+            <span class="brand-name">SEED SPECTROMETER</span>
+            <span class="brand-sub">Startup Intelligence & Simulation</span>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#studio" class="nav-link">Ingestion Studio</a>
+          <a href="#workspaces" class="nav-link">
+            Workspaces <span class="nav-count mono">{{ workspaces.length }}</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            Venture Screening & Multi-Agent Simulation
+          </div>
+          <h1 class="hero-title">
+            Analyze Your Seed.<br />
+            <span class="spectral-text">Simulate the Future.</span>
+          </h1>
+          <p class="hero-lead">
+            Submit a pitch deck, live website, prototype link, or custom prompt. Seed Spectrometer
+            synthesizes your startup into a unified workspace with VC-grade screening, slide-by-slide
+            pitch coaching, investor matching, and a 6-agent market war room.
+          </p>
+          <p class="hero-slogan mono">
+            Let Agents rehearse the future, let decisions prevail<span class="cursor">_</span>
+          </p>
+        </div>
+
+        <div class="readiness-panel">
+          <div class="rp-head">
+            <span>Signal Readiness</span>
+            <span class="mono rp-count">{{ activeSignalCount }}/4 Inputs Active</span>
+          </div>
+          <div class="spectral-bar">
+            <div class="spectral-fill" :style="{ width: `${Math.max(8, activeSignalCount * 25)}%` }"></div>
+          </div>
+          <div class="signal-list">
+            <div class="signal-row" :class="{ active: !!form.website_url.trim() }">
+              <span class="sig-dot"></span>
+              <span>Startup Website Link</span>
+              <span class="sig-status mono">{{ form.website_url.trim() ? 'READY' : 'OPTIONAL' }}</span>
+            </div>
+            <div class="signal-row" :class="{ active: !!form.prototype_url.trim() }">
+              <span class="sig-dot"></span>
+              <span>Prototype / Demo Link</span>
+              <span class="sig-status mono">{{ detectedProtoPlatform || 'OPTIONAL' }}</span>
+            </div>
+            <div class="signal-row" :class="{ active: selectedFiles.length > 0 }">
+              <span class="sig-dot"></span>
+              <span>Pitch Decks & Reports</span>
+              <span class="sig-status mono">{{ selectedFiles.length ? `${selectedFiles.length} FILE(S)` : 'OPTIONAL' }}</span>
+            </div>
+            <div class="signal-row" :class="{ active: !!form.custom_prompt.trim() }">
+              <span class="sig-dot"></span>
+              <span>Founder Prompt & Questions</span>
+              <span class="sig-status mono">{{ form.custom_prompt.trim() ? 'READY' : 'OPTIONAL' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Alabaster Workspace -->
+    <main class="main-wrap">
+      <!-- Unified Ingestion Studio -->
+      <section id="studio" class="studio-card">
+        <div class="studio-top">
+          <div>
+            <h2>Create Startup Workspace</h2>
+            <p>Submit any single input independently or combine all four for deeper intelligence.</p>
+          </div>
+          <button
+            class="launch-btn"
+            :disabled="submitting || !hasAnyInput"
+            @click="createWorkspace"
+          >
+            {{ submitting ? 'Ingesting & Building Workspace...' : 'Launch Startup Workspace' }}
+          </button>
+        </div>
+
+        <div class="meta-grid">
+          <div class="field">
+            <label>Startup Name</label>
+            <input v-model="form.name" type="text" placeholder="Auto-detected if blank" />
+          </div>
+          <div class="field">
+            <label>Funding Stage</label>
+            <select v-model="form.stage">
+              <option value="">Auto-detect</option>
+              <option value="Idea">Idea</option>
+              <option value="Pre-Seed">Pre-Seed</option>
+              <option value="Seed">Seed</option>
+              <option value="Series A">Series A</option>
+              <option value="Growth">Growth</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Industry</label>
+            <input v-model="form.industry" type="text" placeholder="e.g., FinTech, DevTools, Climate" />
+          </div>
+          <div class="field">
+            <label>Location</label>
+            <input v-model="form.location" type="text" placeholder="e.g., San Francisco, London, Bengaluru" />
           </div>
         </div>
 
-        <div class="studio-card">
-          <div class="meta-row">
-            <div class="field-group">
-              <label>Startup Name (Optional)</label>
-              <input v-model="form.name" type="text" placeholder="e.g., Acme AI (auto-detected if blank)" />
-            </div>
-            <div class="field-group">
-              <label>Stage (Optional)</label>
-              <select v-model="form.stage">
-                <option value="">Auto-detect</option>
-                <option value="Idea">Idea</option>
-                <option value="Pre-Seed">Pre-Seed</option>
-                <option value="Seed">Seed</option>
-                <option value="Series A">Series A</option>
-                <option value="Growth">Growth</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label>Industry (Optional)</label>
-              <input v-model="form.industry" type="text" placeholder="e.g., FinTech, DevTools, Climate" />
-            </div>
-            <div class="field-group">
-              <label>Location (Optional)</label>
-              <input v-model="form.location" type="text" placeholder="e.g., San Francisco, London, Bengaluru" />
-            </div>
-          </div>
-
-          <div class="inputs-grid">
-            <!-- Input 1: Startup Website Link -->
-            <div class="input-box">
-              <div class="input-label">01 / STARTUP WEBSITE LINK</div>
+        <div class="studio-split">
+          <!-- Left: Links + Prompt -->
+          <div class="studio-col">
+            <div class="input-card">
+              <div class="ic-head">
+                <span class="ic-title">Startup Website Link</span>
+                <span class="ic-tag">URL</span>
+              </div>
               <input
                 v-model="form.website_url"
                 type="url"
-                class="mono-input"
+                class="mono-field"
                 placeholder="https://yourstartup.com"
               />
-              <span class="input-hint">Extracts landing page positioning, messaging, pricing signals & product claims.</span>
+              <span class="ic-hint">Extracts positioning, headings, pricing signals & product claims.</span>
             </div>
 
-            <!-- Input 2: Prototype Link -->
-            <div class="input-box">
-              <div class="input-label">02 / PROTOTYPE LINK</div>
+            <div class="input-card">
+              <div class="ic-head">
+                <span class="ic-title">Prototype Link</span>
+                <span class="ic-tag">{{ detectedProtoPlatform || 'DEMO' }}</span>
+              </div>
               <input
                 v-model="form.prototype_url"
                 type="url"
-                class="mono-input"
+                class="mono-field"
                 placeholder="https://figma.com/proto/... or https://demo.vercel.app"
               />
-              <span class="input-hint">Supports Figma, Vercel, Framer, Webflow, Streamlit, GitHub demos & live web apps.</span>
+              <span class="ic-hint">Supports Figma, Vercel, Framer, Webflow, Streamlit, GitHub & live demos.</span>
             </div>
 
-            <!-- Input 3: Upload Reports -->
-            <div class="input-box">
-              <div class="input-label">03 / UPLOAD REPORTS & PITCH DECKS</div>
+            <div class="input-card">
+              <div class="ic-head">
+                <span class="ic-title">Custom Prompt & Strategic Questions</span>
+                <span class="ic-tag">AI</span>
+              </div>
+              <textarea
+                v-model="form.custom_prompt"
+                rows="4"
+                placeholder="Describe your startup, traction, pricing, or ask specific questions for the AI agents..."
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Right: Upload Dropzone -->
+          <div class="studio-col">
+            <div class="input-card full-h">
+              <div class="ic-head">
+                <span class="ic-title">Upload Reports & Pitch Decks</span>
+                <span class="ic-tag">PDF · DOCX · PPTX · MD</span>
+              </div>
+
               <div
                 class="dropzone"
                 :class="{ dragging: isDragging }"
@@ -150,62 +192,39 @@
                   style="display: none"
                   @change="handleFileSelect"
                 />
-                <div class="dropzone-text">
-                  <strong>Drag & drop files</strong> or click to browse
-                </div>
-                <div class="dropzone-sub">PDF, DOCX, PPTX, MD, TXT, CSV (up to 50MB)</div>
+                <div class="dz-icon">↑</div>
+                <div class="dz-title">Drag & drop pitch decks or business plans</div>
+                <div class="dz-sub">or click to browse · Up to 50MB per upload</div>
               </div>
 
               <div v-if="selectedFiles.length" class="file-list">
-                <div v-for="(file, idx) in selectedFiles" :key="idx" class="file-chip">
-                  <span>{{ file.name }} ({{ formatSize(file.size) }})</span>
-                  <button type="button" class="remove-file" @click="removeFile(idx)">×</button>
+                <div v-for="(file, idx) in selectedFiles" :key="idx" class="file-row">
+                  <div class="file-info">
+                    <span class="file-ext mono">{{ file.name.split('.').pop()?.toUpperCase() }}</span>
+                    <span class="file-name">{{ file.name }}</span>
+                    <span class="file-size mono">{{ formatSize(file.size) }}</span>
+                  </div>
+                  <button type="button" class="remove-file" @click="removeFile(idx)">Remove</button>
                 </div>
               </div>
+              <div v-else class="dz-empty-note">
+                PPTX and PDF decks are automatically parsed slide-by-slide for the AI Pitch Coach.
+              </div>
             </div>
-
-            <!-- Input 4: Custom Prompt -->
-            <div class="input-box">
-              <div class="input-label">04 / CUSTOM PROMPT & SPECIFIC QUESTIONS</div>
-              <textarea
-                v-model="form.custom_prompt"
-                rows="4"
-                class="mono-textarea"
-                placeholder="Describe your startup, target market, traction, or ask specific questions for the AI agents (e.g., 'Stress-test our $49/mo B2B pricing and find Seed investors in Europe')."
-              ></textarea>
-            </div>
-          </div>
-
-          <div v-if="errorMsg" class="error-banner">{{ errorMsg }}</div>
-
-          <div class="studio-footer">
-            <div class="input-summary">
-              Active inputs:
-              <span :class="{ active: !!form.website_url.trim() }">Website</span> ·
-              <span :class="{ active: !!form.prototype_url.trim() }">Prototype</span> ·
-              <span :class="{ active: selectedFiles.length > 0 }">Documents ({{ selectedFiles.length }})</span> ·
-              <span :class="{ active: !!form.custom_prompt.trim() }">Prompt</span>
-            </div>
-
-            <button
-              class="launch-btn"
-              :disabled="submitting || !hasAnyInput"
-              @click="createWorkspace"
-            >
-              {{ submitting ? 'Ingesting & Building Workspace...' : 'Create Startup Workspace →' }}
-            </button>
           </div>
         </div>
+
+        <div v-if="errorMsg" class="error-banner">{{ errorMsg }}</div>
       </section>
 
-      <!-- Existing Startup Workspaces -->
+      <!-- Saved Startup Workspaces -->
       <section id="workspaces" class="workspaces-section">
-        <div class="workspaces-header">
+        <div class="ws-section-head">
           <div>
-            <div class="panel-header"><span class="status-dot">■</span> UNIFIED STARTUP WORKSPACES</div>
-            <h2 class="section-title">Saved Startup Ecosystems</h2>
+            <h2>Saved Startup Workspaces</h2>
+            <p>Jump back into any startup's unified evaluation, investor pipeline, and simulations.</p>
           </div>
-          <button class="refresh-btn" @click="loadWorkspaces">Refresh</button>
+          <button class="secondary-btn" @click="loadWorkspaces">Refresh</button>
         </div>
 
         <div v-if="loadingWorkspaces" class="empty-state">Loading workspaces...</div>
@@ -214,18 +233,19 @@
         </div>
 
         <div v-else class="workspace-grid">
-          <div
+          <article
             v-for="ws in workspaces"
             :key="ws.id"
             class="workspace-card"
             @click="openWorkspace(ws.id)"
           >
-            <div class="ws-top">
+            <div class="ws-card-top">
               <div>
-                <div class="ws-name">{{ ws.name }}</div>
+                <h3 class="ws-name">{{ ws.name }}</h3>
                 <div class="ws-meta">
-                  {{ ws.industry || 'General' }} · {{ ws.stage || 'Early Stage' }}
-                  <span v-if="ws.location"> · {{ ws.location }}</span>
+                  <span class="stage-pill">{{ ws.stage || 'Early Stage' }}</span>
+                  <span>{{ ws.industry || 'General' }}</span>
+                  <span v-if="ws.location">· {{ ws.location }}</span>
                 </div>
               </div>
               <button
@@ -236,16 +256,25 @@
                 ×
               </button>
             </div>
-            <p class="ws-tagline">{{ ws.tagline || ws.custom_prompt || 'Startup evaluation workspace' }}</p>
-            <div class="ws-counts">
-              <span>Docs: {{ ws.counts?.documents || 0 }}</span>
-              <span>Analyses: {{ ws.counts?.analyses || 0 }}</span>
-              <span>Sims: {{ ws.counts?.simulations || 0 }}</span>
+
+            <p class="ws-tagline">{{ ws.tagline || ws.custom_prompt || 'Unified startup intelligence workspace' }}</p>
+
+            <div class="ws-signals">
+              <span :class="{ on: !!ws.website_url }">Web</span>
+              <span :class="{ on: !!ws.prototype_url }">Proto</span>
+              <span :class="{ on: (ws.counts?.documents || 0) > 0 }">Docs ({{ ws.counts?.documents || 0 }})</span>
+              <span :class="{ on: !!ws.custom_prompt }">Prompt</span>
             </div>
-          </div>
+
+            <div class="ws-foot mono">
+              <span>{{ ws.counts?.analyses || 0 }} analyses</span>
+              <span>{{ ws.counts?.simulations || 0 }} sims</span>
+              <span class="open-link">Open Workspace →</span>
+            </div>
+          </article>
         </div>
       </section>
-    </div>
+    </main>
   </div>
 </template>
 
@@ -258,6 +287,7 @@ import { startupApi } from '../api/startup'
 const router = useRouter()
 const homeRoot = ref(null)
 let gsapCtx = null
+
 const workspaces = ref([])
 const loadingWorkspaces = ref(false)
 const submitting = ref(false)
@@ -275,13 +305,26 @@ const form = reactive({
   custom_prompt: ''
 })
 
-const hasAnyInput = computed(() => {
-  return Boolean(
-    form.website_url.trim() ||
-    form.prototype_url.trim() ||
-    selectedFiles.value.length > 0 ||
-    form.custom_prompt.trim()
-  )
+const activeSignalCount = computed(() => {
+  let c = 0
+  if (form.website_url.trim()) c++
+  if (form.prototype_url.trim()) c++
+  if (selectedFiles.value.length > 0) c++
+  if (form.custom_prompt.trim()) c++
+  return c
+})
+
+const hasAnyInput = computed(() => activeSignalCount.value > 0)
+
+const detectedProtoPlatform = computed(() => {
+  const u = form.prototype_url.trim().toLowerCase()
+  if (!u) return ''
+  if (u.includes('figma.com')) return 'FIGMA'
+  if (u.includes('vercel.app')) return 'VERCEL'
+  if (u.includes('framer.')) return 'FRAMER'
+  if (u.includes('streamlit.app')) return 'STREAMLIT'
+  if (u.includes('github.')) return 'GITHUB'
+  return 'WEB DEMO'
 })
 
 function formatSize(bytes) {
@@ -318,9 +361,9 @@ async function loadWorkspaces() {
         mm.add('(prefers-reduced-motion: no-preference)', () => {
           gsap.from('.workspace-card', {
             autoAlpha: 0,
-            y: 20,
-            stagger: 0.06,
-            duration: 0.45,
+            y: 18,
+            stagger: 0.05,
+            duration: 0.4,
             ease: 'power2.out',
             clearProps: 'all'
           })
@@ -383,21 +426,14 @@ onMounted(() => {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      tl.from('.tag-row', { autoAlpha: 0, y: 16, duration: 0.45 })
-        .from('.main-title', { autoAlpha: 0, y: 24, duration: 0.55 }, '-=0.25')
-        .from('.hero-desc p', { autoAlpha: 0, y: 16, stagger: 0.1, duration: 0.45 }, '-=0.3')
-        .from('.prism-card', { autoAlpha: 0, x: 24, duration: 0.55 }, '-=0.4')
-        .from('.module-pill', { autoAlpha: 0, scale: 0.94, stagger: 0.04, duration: 0.3, clearProps: 'all' }, '-=0.3')
+      tl.from('.hero-badge', { autoAlpha: 0, y: 12, duration: 0.35 })
+        .from('.hero-title', { autoAlpha: 0, y: 20, duration: 0.45 }, '-=0.2')
+        .from('.hero-lead', { autoAlpha: 0, y: 14, duration: 0.4 }, '-=0.25')
+        .from('.readiness-panel', { autoAlpha: 0, x: 20, duration: 0.45 }, '-=0.35')
 
-      gsap.from('.input-box', {
-        scrollTrigger: {
-          trigger: '.studio-card',
-          start: 'top 85%',
-          once: true
-        },
+      gsap.from('.studio-card', {
         autoAlpha: 0,
-        y: 22,
-        stagger: 0.08,
+        y: 20,
         duration: 0.45,
         ease: 'power2.out',
         clearProps: 'all'
@@ -412,141 +448,139 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.home-container {
+.home-shell {
   min-height: 100vh;
-  background: #ffffff;
-  color: #0d0d0f;
+  background: var(--bg-surface);
+}
+
+.obsidian-band {
+  background: var(--bg-obsidian);
+  color: #f8fafc;
+  padding-bottom: 72px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .navbar {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 18px 32px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 48px;
-  border-bottom: 1px solid #e5e5e5;
-  position: sticky;
-  top: 0;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  z-index: 20;
 }
 
 .nav-brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 800;
-  font-size: 18px;
-  letter-spacing: 0.08em;
 }
 
 .brand-icon {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
+}
+
+.brand-name {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
 }
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 24px;
 }
 
 .nav-link {
-  color: #0d0d0f;
+  color: #cbd5e1;
   text-decoration: none;
   font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .nav-link:hover {
-  color: #ff6b2c;
-}
-
-.main-content {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 48px 32px 80px;
-}
-
-.hero-section {
-  display: grid;
-  grid-template-columns: 1.25fr 0.9fr;
-  gap: 48px;
-  align-items: center;
-  padding-bottom: 56px;
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.tag-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.orange-tag {
-  background: #ff6b2c;
   color: #ffffff;
+}
+
+.nav-count {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.hero-grid {
+  max-width: 1320px;
+  margin: 20px auto 0;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 90, 54, 0.14);
+  border: 1px solid rgba(255, 90, 54, 0.35);
+  color: #ff8a6d;
   font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff5a36;
+}
+
+.hero-title {
+  font-size: 46px;
+  line-height: 1.08;
   font-weight: 700;
-  padding: 4px 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  margin-bottom: 16px;
 }
 
-.version-text {
-  font-size: 12px;
-  color: #666;
-}
-
-.main-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 54px;
-  line-height: 1.05;
-  font-weight: 800;
-  margin-bottom: 24px;
-  letter-spacing: -0.02em;
-}
-
-.gradient-text {
-  background: linear-gradient(90deg, #ff6b2c, #d946ef);
+.spectral-text {
+  background: var(--spectral-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.hero-desc {
+.hero-lead {
   font-size: 15px;
-  line-height: 1.7;
-  color: #333;
+  color: #cbd5e1;
+  max-width: 620px;
+  line-height: 1.65;
 }
 
-.highlight-bold {
-  font-weight: 700;
-  color: #0d0d0f;
-}
-
-.highlight-orange {
-  color: #ff6b2c;
-  font-weight: 700;
-}
-
-.highlight-code {
-  background: #f4f4f5;
-  padding: 2px 6px;
-  border: 1px solid #ddd;
+.hero-slogan {
+  margin-top: 14px;
   font-size: 13px;
+  color: #94a3b8;
 }
 
-.slogan-text {
-  margin-top: 16px;
-  font-weight: 700;
-  color: #0d0d0f;
-}
-
-.blinking-cursor {
-  color: #ff6b2c;
+.cursor {
+  color: var(--accent-coral);
   animation: blink 1s step-end infinite;
 }
 
@@ -554,235 +588,132 @@ onUnmounted(() => {
   50% { opacity: 0; }
 }
 
-.prism-card {
-  background: #0d0d0f;
-  color: #ffffff;
-  padding: 28px;
-  border: 2px solid #0d0d0f;
+.readiness-panel {
+  background: #131620;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 22px;
 }
 
-.prism-header {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: #ff6b2c;
-  font-weight: 700;
+.rp-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.rp-count {
+  color: #ff8a6d;
+  font-size: 12px;
+}
+
+.spectral-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
   margin-bottom: 16px;
 }
 
-.module-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 22px;
+.spectral-fill {
+  height: 100%;
+  background: var(--spectral-gradient);
+  transition: width 0.25s ease;
 }
 
-.module-pill {
-  background: #1a1a1f;
-  border: 1px solid #2e2e36;
-  padding: 10px 12px;
-  font-size: 12px;
-  color: #e4e4e7;
-}
-
-.hero-cta {
-  display: block;
-  text-align: center;
-  background: #ff6b2c;
-  color: #ffffff;
-  text-decoration: none;
-  padding: 12px;
-  font-weight: 700;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.studio-section {
-  padding: 56px 0;
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.panel-header {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #666;
-  margin-bottom: 8px;
-}
-
-.status-dot {
-  color: #ff6b2c;
-}
-
-.section-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.section-desc {
-  color: #555;
-  font-size: 14px;
-  margin-bottom: 24px;
-}
-
-.studio-card {
-  border: 2px solid #0d0d0f;
-  padding: 28px;
-  background: #fafafa;
-}
-
-.meta-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.field-group label {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-  color: #444;
-}
-
-.field-group input,
-.field-group select {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  background: #fff;
-  font-family: inherit;
-  font-size: 13px;
-}
-
-.inputs-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.input-box {
-  background: #ffffff;
-  border: 1px solid #d4d4d8;
-  padding: 18px;
+.signal-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.input-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #0d0d0f;
-}
-
-.mono-input,
-.mono-textarea {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #cbd5e1;
-  font-family: inherit;
-  font-size: 13px;
-}
-
-.input-hint {
-  font-size: 12px;
-  color: #666;
-}
-
-.dropzone {
-  border: 1.5px dashed #94a3b8;
-  padding: 22px;
-  text-align: center;
-  cursor: pointer;
-  background: #f8fafc;
-}
-
-.dropzone.dragging {
-  border-color: #ff6b2c;
-  background: #fff7ed;
-}
-
-.dropzone-text {
-  font-size: 13px;
-}
-
-.dropzone-sub {
-  font-size: 11px;
-  color: #666;
-  margin-top: 4px;
-}
-
-.file-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.file-chip {
-  background: #0d0d0f;
-  color: #fff;
-  font-size: 11px;
-  padding: 4px 10px;
+.signal-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.remove-file {
-  background: none;
-  border: none;
-  color: #ff6b2c;
-  cursor: pointer;
-  font-weight: 700;
-}
-
-.error-banner {
-  margin-top: 16px;
-  padding: 12px;
-  background: #fef2f2;
-  border: 1px solid #ef4444;
-  color: #b91c1c;
+  gap: 10px;
   font-size: 13px;
+  color: #94a3b8;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
 }
 
-.studio-footer {
-  margin-top: 24px;
+.signal-row.active {
+  color: #ffffff;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.sig-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #475569;
+}
+
+.signal-row.active .sig-dot {
+  background: var(--accent-emerald);
+}
+
+.sig-status {
+  margin-left: auto;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.signal-row.active .sig-status {
+  color: #34d399;
+}
+
+.main-wrap {
+  max-width: 1320px;
+  margin: -38px auto 0;
+  padding: 0 32px 80px;
+}
+
+.studio-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 28px;
+}
+
+.studio-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 20px;
 }
 
-.input-summary {
-  font-size: 12px;
-  color: #888;
-}
-
-.input-summary span.active {
-  color: #ff6b2c;
+.studio-top h2 {
+  font-size: 22px;
   font-weight: 700;
+}
+
+.studio-top p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
 }
 
 .launch-btn {
-  background: #0d0d0f;
+  background: var(--bg-obsidian);
   color: #ffffff;
   border: none;
-  padding: 14px 28px;
-  font-weight: 700;
+  border-radius: var(--radius-sm);
+  padding: 12px 22px;
   font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 600;
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .launch-btn:hover:not(:disabled) {
-  background: #ff6b2c;
+  background: var(--accent-coral);
 }
 
 .launch-btn:disabled {
@@ -790,54 +721,272 @@ onUnmounted(() => {
   cursor: not-allowed;
 }
 
-.workspaces-section {
-  padding-top: 56px;
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
-.workspaces-header {
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  background: #ffffff;
+}
+
+.studio-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+}
+
+.studio-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-card {
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-card.full-h {
+  height: 100%;
+}
+
+.ic-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ic-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ic-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.input-card input,
+.input-card textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.mono-field {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.ic-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.dropzone {
+  border: 1.5px dashed #94a3b8;
+  border-radius: var(--radius-md);
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  background: #ffffff;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dropzone:hover,
+.dropzone.dragging {
+  border-color: var(--accent-coral);
+  background: #fff7ed;
+}
+
+.dz-icon {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #0f172a;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.dz-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dz-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.file-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.file-ext {
+  background: var(--bg-obsidian);
+  color: #ffffff;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.file-name {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-size {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.remove-file {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dz-empty-note {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-top: 8px;
+}
+
+.error-banner {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-sm);
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.workspaces-section {
+  margin-top: 48px;
+}
+
+.ws-section-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
-.refresh-btn {
-  background: #fff;
-  border: 1px solid #0d0d0f;
-  padding: 8px 16px;
+.ws-section-head h2 {
+  font-size: 22px;
+}
+
+.ws-section-head p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.secondary-btn {
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .empty-state {
+  background: #ffffff;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
   padding: 40px;
-  border: 1px dashed #ccc;
   text-align: center;
-  color: #666;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
 .workspace-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 18px;
 }
 
 .workspace-card {
-  border: 1.5px solid #0d0d0f;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   padding: 20px;
   cursor: pointer;
-  background: #fff;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .workspace-card:hover {
   transform: translateY(-2px);
-  box-shadow: 4px 4px 0 #ff6b2c;
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-coral);
 }
 
-.ws-top {
+.ws-card-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -845,22 +994,33 @@ onUnmounted(() => {
 }
 
 .ws-name {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
 }
 
 .ws-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.stage-pill {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 4px;
   font-size: 11px;
-  color: #666;
-  margin-top: 2px;
 }
 
 .delete-ws-btn {
   background: none;
   border: none;
   font-size: 18px;
-  color: #999;
+  color: #94a3b8;
   cursor: pointer;
 }
 
@@ -870,31 +1030,59 @@ onUnmounted(() => {
 
 .ws-tagline {
   font-size: 13px;
-  color: #333;
-  line-height: 1.5;
-  margin-bottom: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.ws-counts {
+.ws-signals {
   display: flex;
-  gap: 14px;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.ws-signals span {
   font-size: 11px;
-  font-weight: 700;
-  color: #0d0d0f;
-  border-top: 1px solid #eee;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.ws-signals span.on {
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 600;
+}
+
+.ws-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
   padding-top: 10px;
 }
 
+.open-link {
+  color: var(--accent-coral);
+  font-weight: 600;
+}
+
 @media (max-width: 960px) {
-  .hero-section,
-  .inputs-grid,
-  .meta-row,
+  .hero-grid,
+  .meta-grid,
+  .studio-split,
   .workspace-grid {
     grid-template-columns: 1fr;
+  }
+  .studio-top {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 </style>
